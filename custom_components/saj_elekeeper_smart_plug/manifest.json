@@ -1,6 +1,10 @@
 {
   "domain": "saj_elekeeper_smart_plug",
   "name": "SAJ Elekeeper Smart Plug",
+  "categories": [
+    "plugs_switches",
+    "energy.meters_monitoring"
+  ],
   "codeowners": [
     "@M-Rapske"
   ],
