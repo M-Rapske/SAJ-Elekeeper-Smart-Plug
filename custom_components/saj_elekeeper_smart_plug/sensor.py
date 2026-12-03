@@ -1,5 +1,3 @@
-"""Sensor entities for SAJ Elekeeper Smart Plug."""
-
 from __future__ import annotations
 
 from homeassistant.components.sensor import (
@@ -81,7 +79,6 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up Smart Plug sensors for one configured Elekeeper plant."""
     coordinator: ElekeeperDataUpdateCoordinator = entry.runtime_data.coordinator
     async_add_entities(
         ElekeeperSmartPlugSensor(coordinator, plug.serial, description)
@@ -93,7 +90,6 @@ async def async_setup_entry(
 class ElekeeperSmartPlugSensor(
     CoordinatorEntity[ElekeeperDataUpdateCoordinator], SensorEntity
 ):
-    """Represent one metric of an Elekeeper Smart Plug."""
 
     _attr_has_entity_name = True
 
@@ -103,14 +99,12 @@ class ElekeeperSmartPlugSensor(
         serial: str,
         description: SensorEntityDescription,
     ) -> None:
-        """Initialize a Smart Plug sensor."""
         super().__init__(coordinator)
         self.entity_description = description
         self._serial = serial
         self._attr_unique_id = f"smart_plug_{serial}_{description.key}"
 
     def _plug(self) -> SmartPlugInfo | None:
-        """Return the latest telemetry row for this Smart Plug."""
         return next(
             (plug for plug in self.coordinator.data if plug.serial == self._serial),
             None,
@@ -118,18 +112,15 @@ class ElekeeperSmartPlugSensor(
 
     @property
     def available(self) -> bool:
-        """Mark a removed Smart Plug unavailable."""
         return super().available and self._plug() is not None
 
     @property
     def native_value(self) -> str | float | None:
-        """Return the selected Smart Plug telemetry value."""
         plug = self._plug()
         return getattr(plug, self.entity_description.key) if plug else None
 
     @property
     def device_info(self) -> DeviceInfo:
-        """Register the sensor with its physical Smart Plug device."""
         plug = self._plug()
         model = plug.model if plug and plug.model else "Smart Plug"
         name = plug.name if plug and plug.name else f"{model} {self._serial[-6:]}"

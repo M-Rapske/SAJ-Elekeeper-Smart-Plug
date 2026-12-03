@@ -1,9 +1,18 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/dark_logo.png">
+    <img src="images/logo.png" alt="SAJ Elekeeper Smart Plug" width="480">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS"></a>
+  <a href="https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug/releases"><img src="https://img.shields.io/github/v/release/M-Rapske/SAJ-Elekeeper-Smart-Plug" alt="Release"></a>
+  <a href="https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug/actions/workflows/validate.yml"><img src="https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT"></a>
+</p>
+
 # SAJ Elekeeper Smart Plug
-
-![SAJ Elekeeper Smart Plug logo](custom_components/saj_elekeeper_smart_plug/brand/logo.png)
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5.svg)](https://www.home-assistant.io/)
 
 An unofficial Home Assistant custom integration for SAJ Elekeeper Smart Plugs.
 It provides switch control and power/energy measurements through SAJ's private
@@ -31,6 +40,8 @@ wallboxes, or plant-level values.
 
 ### HACS
 
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=M-Rapske&repository=SAJ-Elekeeper-Smart-Plug&category=integration)
+
 1. Open **HACS → Integrations** in Home Assistant.
 2. Open the menu, choose **Custom repositories**, and add
    `https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug` as an **Integration**.
@@ -52,6 +63,8 @@ the new folder, restart Home Assistant, and add **SAJ Elekeeper Smart Plug**
 again. Home Assistant creates new entity IDs because the domain has changed.
 
 ## Configuration
+
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=saj_elekeeper_smart_plug)
 
 1. Go to **Settings → Devices & services → Add integration**.
 2. Select **SAJ Elekeeper Smart Plug**.
@@ -76,8 +89,11 @@ portal for backwards compatibility.
 
 ## Requirements
 
-Home Assistant installs the required dependency automatically:
-[`pysaj-elekeeper`](https://github.com/giovadroid/pysaj-elekeeper).
+Home Assistant installs the required cryptography dependency automatically.
+The integration uses Elekeeper's current V2 web-portal login directly, including
+its password encryption and browser user agent. This avoids the removed V1
+login path and the HTTP 404 response returned by Elekeeper to generic HTTP
+client user agents.
 
 Local brand images are included in
 `custom_components/saj_elekeeper_smart_plug/brand/`.

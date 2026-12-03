@@ -1,5 +1,3 @@
-"""SAJ Elekeeper Smart Plug integration."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -13,13 +11,11 @@ from .coordinator import ElekeeperDataUpdateCoordinator
 
 @dataclass
 class ElekeeperRuntimeData:
-    """Runtime objects owned by one Elekeeper config entry."""
 
     coordinator: ElekeeperDataUpdateCoordinator
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up SAJ Elekeeper Smart Plug from a config entry."""
     old_default_titles = {
         entry.data.get(CONF_PLANT_NAME),
         entry.data.get(CONF_PLANT_UID),
@@ -39,7 +35,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Unload a SAJ Elekeeper Smart Plug config entry."""
     unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unloaded:
         await entry.runtime_data.coordinator.async_close()

@@ -1,5 +1,3 @@
-"""Diagnostics for SAJ Elekeeper Smart Plug without sensitive data."""
-
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
@@ -12,7 +10,6 @@ from .const import CONF_REGION, DEFAULT_REGION
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict:
-    """Return a compact, non-sensitive runtime summary."""
     coordinator = entry.runtime_data.coordinator
     return {
         "entry": {

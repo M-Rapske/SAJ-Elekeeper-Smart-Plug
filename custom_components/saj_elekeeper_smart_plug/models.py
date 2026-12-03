@@ -1,5 +1,3 @@
-"""Models for Elekeeper data not supplied by the client library."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -7,7 +5,6 @@ from typing import Any
 
 
 def _as_float(value: Any) -> float | None:
-    """Return a numeric API value as a float, or ``None`` when absent."""
     if value is None or value == "":
         return None
     try:
@@ -17,7 +14,6 @@ def _as_float(value: Any) -> float | None:
 
 
 def _as_bool(value: Any) -> bool | None:
-    """Convert Elekeeper's integer/string switch fields to a boolean."""
     if value is None or value == "":
         return None
     if isinstance(value, str):
@@ -34,7 +30,6 @@ def _as_bool(value: Any) -> bool | None:
 
 @dataclass(frozen=True)
 class SmartPlugInfo:
-    """Telemetry reported by Elekeeper's Smart Socket device list."""
 
     serial: str
     name: str | None = None
@@ -51,7 +46,6 @@ class SmartPlugInfo:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> SmartPlugInfo | None:
-        """Create a model for a Smart Socket (Elekeeper type ``1``) only."""
         if str(data.get("smartDeviceType")) != "1":
             return None
 

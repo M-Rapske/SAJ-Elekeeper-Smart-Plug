@@ -1,0 +1,34 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments and build artifacts
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Home Assistant configuration, storage, and logs
+config/
+.storage/
+secrets.yaml
+*.log
+
+# Local development settings
+.env
+.env.*
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
