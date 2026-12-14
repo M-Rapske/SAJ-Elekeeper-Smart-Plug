@@ -16,42 +16,76 @@
       "plant": {
         "title": "Installatie selecteren",
         "description": "Je account heeft meer dan één installatie.",
-        "data": {"plant_uid": "Installatie"}
+        "data": {
+          "plant_uid": "Installatie"
+        }
       },
       "reauth_confirm": {
         "title": "SAJ Elekeeper Smart Plug opnieuw verbinden",
         "description": "Voer het huidige Elekeeper-wachtwoord in.",
-        "data": {"password": "Wachtwoord"}
+        "data": {
+          "password": "Wachtwoord"
+        }
+      },
+      "reconfigure": {
+        "title": "Inloggegevens wijzigen",
+        "description": "Voer de nieuwe Elekeeper-gebruikersnaam of het e-mailadres en het wachtwoord in. Installatie en regio blijven gelijk.",
+        "data": {
+          "username": "Gebruikersnaam of e-mailadres",
+          "password": "Wachtwoord"
+        }
       }
     },
     "error": {
       "invalid_auth": "De gebruikersnaam, het e-mailadres of het wachtwoord is geweigerd.",
       "cannot_connect": "Kan geen verbinding maken met Elekeeper.",
-      "no_plants": "Er is geen installatie beschikbaar voor dit Elekeeper-account."
+      "no_plants": "Er is geen installatie beschikbaar voor dit Elekeeper-account.",
+      "plant_not_found": "De ingestelde installatie is niet beschikbaar voor dit account."
     },
     "abort": {
       "already_configured": "Deze installatie is al geconfigureerd.",
-      "reauth_successful": "Herauthenticatie is geslaagd."
+      "reauth_successful": "Herauthenticatie is geslaagd.",
+      "reconfigure_successful": "De inloggegevens zijn bijgewerkt."
     }
   },
   "entity": {
     "sensor": {
-      "smart_plug_power": {"name": "Vermogen"},
-      "smart_plug_total_energy": {"name": "Totale energie"},
-      "smart_plug_today_energy": {"name": "Energie vandaag"},
-      "smart_plug_month_energy": {"name": "Energie deze maand"},
-      "smart_plug_voltage": {"name": "Spanning"},
-      "smart_plug_current": {"name": "Stroom"},
-      "smart_plug_status": {"name": "Status"}
+      "smart_plug_power": {
+        "name": "Vermogen"
+      },
+      "smart_plug_total_energy": {
+        "name": "Totale energie"
+      },
+      "smart_plug_today_energy": {
+        "name": "Energie vandaag"
+      },
+      "smart_plug_month_energy": {
+        "name": "Energie deze maand"
+      },
+      "smart_plug_voltage": {
+        "name": "Spanning"
+      },
+      "smart_plug_current": {
+        "name": "Stroom"
+      },
+      "smart_plug_status": {
+        "name": "Status"
+      }
     },
-    "switch": {"smart_plug": {"name": "Schakelaar"}}
+    "switch": {
+      "smart_plug": {
+        "name": "Schakelaar"
+      }
+    }
   },
   "options": {
     "step": {
       "init": {
         "title": "Bijwerkinterval slimme stekker",
         "description": "De gegevens worden opgehaald; deze API biedt geen push-updates.",
-        "data": {"scan_interval_minutes": "Bijwerkinterval"}
+        "data": {
+          "scan_interval_minutes": "Bijwerkinterval"
+        }
       }
     }
   }

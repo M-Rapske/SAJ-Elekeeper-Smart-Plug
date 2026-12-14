@@ -16,42 +16,76 @@
       "plant": {
         "title": "Sélectionner l’installation",
         "description": "Votre compte contient plusieurs installations.",
-        "data": {"plant_uid": "Installation"}
+        "data": {
+          "plant_uid": "Installation"
+        }
       },
       "reauth_confirm": {
         "title": "Reconnecter SAJ Elekeeper Smart Plug",
         "description": "Saisissez le mot de passe Elekeeper actuel.",
-        "data": {"password": "Mot de passe"}
+        "data": {
+          "password": "Mot de passe"
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier les identifiants",
+        "description": "Saisissez le nouveau nom d'utilisateur ou adresse e-mail Elekeeper et le mot de passe. L'installation et la région restent inchangées.",
+        "data": {
+          "username": "Nom d’utilisateur ou adresse e-mail",
+          "password": "Mot de passe"
+        }
       }
     },
     "error": {
       "invalid_auth": "Le nom d’utilisateur, l’adresse e-mail ou le mot de passe a été refusé.",
       "cannot_connect": "Impossible de se connecter à Elekeeper.",
-      "no_plants": "Aucune installation n’est disponible pour ce compte Elekeeper."
+      "no_plants": "Aucune installation n’est disponible pour ce compte Elekeeper.",
+      "plant_not_found": "L'installation configurée n'est pas disponible pour ce compte."
     },
     "abort": {
       "already_configured": "Cette installation est déjà configurée.",
-      "reauth_successful": "Réauthentification réussie."
+      "reauth_successful": "Réauthentification réussie.",
+      "reconfigure_successful": "Les identifiants ont été mis à jour."
     }
   },
   "entity": {
     "sensor": {
-      "smart_plug_power": {"name": "Puissance"},
-      "smart_plug_total_energy": {"name": "Énergie totale"},
-      "smart_plug_today_energy": {"name": "Énergie du jour"},
-      "smart_plug_month_energy": {"name": "Énergie ce mois-ci"},
-      "smart_plug_voltage": {"name": "Tension"},
-      "smart_plug_current": {"name": "Courant"},
-      "smart_plug_status": {"name": "État"}
+      "smart_plug_power": {
+        "name": "Puissance"
+      },
+      "smart_plug_total_energy": {
+        "name": "Énergie totale"
+      },
+      "smart_plug_today_energy": {
+        "name": "Énergie du jour"
+      },
+      "smart_plug_month_energy": {
+        "name": "Énergie ce mois-ci"
+      },
+      "smart_plug_voltage": {
+        "name": "Tension"
+      },
+      "smart_plug_current": {
+        "name": "Courant"
+      },
+      "smart_plug_status": {
+        "name": "État"
+      }
     },
-    "switch": {"smart_plug": {"name": "Interrupteur"}}
+    "switch": {
+      "smart_plug": {
+        "name": "Interrupteur"
+      }
+    }
   },
   "options": {
     "step": {
       "init": {
         "title": "Intervalle de mise à jour de la prise intelligente",
         "description": "Les données sont interrogées ; cette API ne fournit pas de mises à jour push.",
-        "data": {"scan_interval_minutes": "Intervalle de mise à jour"}
+        "data": {
+          "scan_interval_minutes": "Intervalle de mise à jour"
+        }
       }
     }
   }
