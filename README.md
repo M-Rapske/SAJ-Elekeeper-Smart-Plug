@@ -42,11 +42,12 @@ wallboxes, or plant-level values.
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=M-Rapske&repository=SAJ-Elekeeper-Smart-Plug&category=integration)
 
-1. Open **HACS → Integrations** in Home Assistant.
-2. Open the menu, choose **Custom repositories**, and add
-   `https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug` as an **Integration**.
-3. Search for **SAJ Elekeeper Smart Plug** and install it.
-4. Restart Home Assistant.
+1. Search for **SAJ Elekeeper Smart Plug** in HACS (or use the button above).
+2. Download it and restart Home Assistant.
+
+Until the integration is listed in the HACS default catalog, add it first via
+**HACS → ⋮ → Custom repositories** with
+`https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug` as an **Integration**.
 
 ### Manual
 
