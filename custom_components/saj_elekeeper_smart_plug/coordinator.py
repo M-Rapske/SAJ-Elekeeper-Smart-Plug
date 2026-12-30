@@ -142,13 +142,13 @@ class ElekeeperDataUpdateCoordinator(DataUpdateCoordinator[list[SmartPlugInfo]])
         await self._async_authenticate()
         try:
             return await self._async_fetch_data()
-        except ElekeeperAuthenticationError as err:
-            raise ConfigEntryAuthFailed("Elekeeper authentication expired") from err
         except (
             ElekeeperApiError,
             ElekeeperInvalidResponseError,
             httpx.HTTPError,
         ) as err:
+            # The login was just accepted, so the credentials are valid and the
+            # next poll may try again.
             raise UpdateFailed(f"Error communicating with Elekeeper: {err}") from err
 
     async def _async_fetch_data(self) -> list[SmartPlugInfo]:
@@ -165,15 +165,18 @@ class ElekeeperDataUpdateCoordinator(DataUpdateCoordinator[list[SmartPlugInfo]])
             raise HomeAssistantError("Elekeeper client was not initialized")
 
         try:
-            await async_post_v2(
-                self._client,
-                _SMART_PLUG_SWITCH_PATH,
-                {"deviceSn": serial, "onOff": 1 if is_on else 0},
-                org_code=self._org_code,
-            )
-        except ElekeeperAuthenticationError as err:
-            raise ConfigEntryAuthFailed("Elekeeper authentication expired") from err
+            try:
+                await self._async_send_switch_command(serial, is_on)
+            except ElekeeperAuthenticationError:
+                await self._async_authenticate()
+                await self._async_send_switch_command(serial, is_on)
+        except ConfigEntryAuthFailed as err:
+            self.config_entry.async_start_reauth(self.hass)
+            raise HomeAssistantError(
+                f"Unable to change Smart Plug {serial} state: {err}"
+            ) from err
         except (
+            UpdateFailed,
             ElekeeperApiError,
             ElekeeperInvalidResponseError,
             httpx.HTTPError,
@@ -194,6 +197,14 @@ class ElekeeperDataUpdateCoordinator(DataUpdateCoordinator[list[SmartPlugInfo]])
         )
         await self.async_request_refresh()
 
+    async def _async_send_switch_command(self, serial: str, is_on: bool) -> None:
+        await async_post_v2(
+            self._client,
+            _SMART_PLUG_SWITCH_PATH,
+            {"deviceSn": serial, "onOff": 1 if is_on else 0},
+            org_code=self._org_code,
+        )
+
     async def _async_fetch_smart_plugs(
         self, plant_uid: str, *, org_code: str | None
     ) -> list[SmartPlugInfo]:
@@ -213,6 +224,11 @@ class ElekeeperDataUpdateCoordinator(DataUpdateCoordinator[list[SmartPlugInfo]])
         ) as err:
             self.smart_plug_api_error = str(err)
             self.smart_plug_api_response_count = None
+            if isinstance(
+                err, (ElekeeperAuthenticationError, ElekeeperInvalidResponseError)
+            ):
+                # _async_update_data logs in again and retries once.
+                raise
             raise UpdateFailed(
                 f"Unable to refresh Elekeeper Smart Plug data: {err}"
             ) from err
