@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS"></a>
+  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Default-41BDF5.svg" alt="HACS"></a>
   <a href="https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug/releases"><img src="https://img.shields.io/github/v/release/M-Rapske/SAJ-Elekeeper-Smart-Plug" alt="Release"></a>
   <a href="https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug/actions/workflows/validate.yml"><img src="https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT"></a>
@@ -37,7 +37,8 @@ Elekeeper cloud API.
 - Change username or password later via **Reconfigure**, without losing entities
 
 The integration intentionally creates no entities for inverters, batteries,
-wallboxes, or plant-level values.
+wallboxes, or plant-level values. Use
+[SAJ Elekeeper](https://github.com/M-Rapske/SAJ-Elekeeper) for those.
 
 ## Installation
 
@@ -47,10 +48,6 @@ wallboxes, or plant-level values.
 
 1. Search for **SAJ Elekeeper Smart Plug** in HACS (or use the button above).
 2. Download it and restart Home Assistant.
-
-Until the integration is listed in the HACS default catalog, add it first via
-**HACS → ⋮ → Custom repositories** with
-`https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug` as an **Integration**.
 
 ### Manual
 
@@ -83,6 +80,9 @@ Plug push endpoint is currently available.
 To change username or password later, open the integration, choose
 **⋮ → Reconfigure** and enter the new credentials.
 
+When the SAJ login expires, the integration logs in again automatically and
+repeats the update or switch command once.
+
 Only a rejected login asks for the password again. Temporary server errors
 during login are retried at the next interval, and every failed login is logged
 as a warning with the error code.
@@ -100,7 +100,8 @@ portal for backwards compatibility.
 
 ## Requirements
 
-Home Assistant installs the required cryptography dependency automatically.
+Home Assistant 2025.8.0 or newer. No additional Python packages are required.
+
 The integration uses Elekeeper's current V2 web-portal login directly, including
 its password encryption and browser user agent. This avoids the removed V1
 login path and the HTTP 404 response returned by Elekeeper to generic HTTP
@@ -172,11 +173,6 @@ bewusst keine Entitäten an. Dafür gibt es
 1. In HACS nach **SAJ Elekeeper Smart Plug** suchen (oder den Button oben verwenden).
 2. Herunterladen und Home Assistant neu starten.
 
-Solange die Integration noch nicht in der HACS-Standardliste steht, zuerst über
-**HACS → ⋮ → Benutzerdefinierte Repositories** die Adresse
-`https://github.com/M-Rapske/SAJ-Elekeeper-Smart-Plug` als **Integration**
-hinzufügen.
-
 ### Manuell
 
 1. `custom_components/saj_elekeeper_smart_plug` in das Home-Assistant-
@@ -209,6 +205,9 @@ abgefragt, weil derzeit kein nutzbarer Push-Endpunkt für Smart Plugs existiert.
 Benutzername oder Passwort lassen sich über die Integration unter
 **⋮ → Neu konfigurieren** ändern.
 
+Läuft die Anmeldung bei SAJ ab, meldet sich die Integration automatisch neu an
+und wiederholt die Abfrage oder den Schaltbefehl einmal.
+
 Nur eine abgelehnte Anmeldung führt zur erneuten Passwortabfrage.
 Vorübergehende Serverfehler bei der Anmeldung werden beim nächsten Intervall
 wiederholt; jede fehlgeschlagene Anmeldung wird mit Fehlercode als Warnung
@@ -227,8 +226,9 @@ europäische Portal.
 
 ## Voraussetzungen
 
-Home Assistant installiert die benötigte Abhängigkeit `cryptography`
-automatisch. Die Integration nutzt direkt die aktuelle V2-Anmeldung des
+Home Assistant 2025.8.0 oder neuer. Zusätzliche Python-Pakete sind nicht nötig.
+
+Die Integration nutzt direkt die aktuelle V2-Anmeldung des
 Elekeeper-Webportals inklusive Passwortverschlüsselung und Browserkennung.
 Damit entfällt der abgeschaltete V1-Anmeldeweg und die HTTP-404-Antwort, die
 Elekeeper an allgemeine HTTP-Clients sendet.
